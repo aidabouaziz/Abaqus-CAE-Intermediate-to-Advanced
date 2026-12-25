@@ -1,0 +1,695 @@
+1
+
+   Abaqus 2024                                  Date 22-Dec-2026   Time 19:40:23
+   For use by WhiteDeath under license from Dassault Systemes or its subsidiary.
+
+
+
+                         The Abaqus Software is a product of:
+
+                           Dassault Systemes SIMULIA Corp.
+                           1301 Atwood Avenue, Suite 101W
+                              Johnston, RI 02919, USA
+ 
+
+
+                   The Abaqus Software is available only under license
+                   from Dassault Systemes or its subsidiary and may be
+                   used or reproduced only in accordance with the terms
+                   of such license.
+ 
+                          On machine DESKTOP-PR8AGDM 
+                          you are authorized to run
+                          Abaqus/Standard until 31-Dec-2055
+
+                          Your site id is:  
+
+
+ 
+                    For assistance or any other information you may
+                    obtain contact information for your local office
+                    from the world wide web at:
+
+                      https://www.3ds.com/products-services/simulia/services-support/
+
+ 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+                *                                                         * 
+                *                   *****************                     * 
+                *                   *  N O T I C E  *                     * 
+                *                   *****************                     * 
+                *                                                         * 
+                *                                                         * 
+                *                       Abaqus 2024                       * 
+                *                                                         * 
+                *       BUILD ID: 2023_09_21-13.55.25 RELr426 190762      * 
+                *                                                         * 
+                *                                                         * 
+                *  Please make sure you are using                         * 
+                *  release Abaqus 2024 manuals                            * 
+                *  plus the notes accompanying this release.              * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+
+ 
+
+
+
+     PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   *******************************************************
+
+
+     END PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   ***********************************************************
+
+
+
+
+     OPTIONS BEING PROCESSED
+   ***************************
+
+
+  *Heading
+  *Element, type=CAX4R
+  *Elset, elset=ASSEMBLY_BLANK-1_SET-7
+  *Elset, elset=ASSEMBLY_SET-1
+  *Elset, elset=ASSEMBLY__S_SURF-4_S2
+  *Elset, elset=ASSEMBLY__S_SURF-4_S4
+  *Elset, elset=ASSEMBLY__S_SURF-5_S2
+  *Elset, elset=ASSEMBLY__S_SURF-5_S4
+  *material, name=STEEL
+  *elastic
+  *plastic
+  *orientation, name=ASSEMBLY_BLANK-1_ORI-1
+  *solidsection, elset=ASSEMBLY_BLANK-1_SET-7, orientation=ASSEMBLY_BLANK-1_ORI-1, material=STEEL
+  *solidsection, elset=ASSEMBLY_BLANK-1_SET-7, orientation=ASSEMBLY_BLANK-1_ORI-1, material=STEEL
+  *rigidbody, refnode=ASSEMBLY_DIE-1_DIE-1-REFPT_, analyticalsurface=ASSEMBLY_DIE-1_BSURF
+  *rigidbody, refnode=ASSEMBLY_HOLDER-1_HOLDER-1-REFPT_, analyticalsurface=ASSEMBLY_HOLDER-1_DSURF
+  *rigidbody, refnode=ASSEMBLY_PUNCH-1_PUNCH-1-REFPT_, analyticalsurface=ASSEMBLY_PUNCH-1_FSURF
+  *contactpair, interaction=ROUGH1, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH2, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH3, type=SURFACETOSURFACE
+  *rigidbody, refnode=ASSEMBLY_DIE-1_DIE-1-REFPT_, analyticalsurface=ASSEMBLY_DIE-1_BSURF
+  *rigidbody, refnode=ASSEMBLY_HOLDER-1_HOLDER-1-REFPT_, analyticalsurface=ASSEMBLY_HOLDER-1_DSURF
+  *rigidbody, refnode=ASSEMBLY_PUNCH-1_PUNCH-1-REFPT_, analyticalsurface=ASSEMBLY_PUNCH-1_FSURF
+  *rigidbody, refnode=ASSEMBLY_DIE-1_DIE-1-REFPT_, analyticalsurface=ASSEMBLY_DIE-1_BSURF
+  *rigidbody, refnode=ASSEMBLY_HOLDER-1_HOLDER-1-REFPT_, analyticalsurface=ASSEMBLY_HOLDER-1_DSURF
+  *rigidbody, refnode=ASSEMBLY_PUNCH-1_PUNCH-1-REFPT_, analyticalsurface=ASSEMBLY_PUNCH-1_FSURF
+  *rigidbody, refnode=ASSEMBLY_DIE-1_DIE-1-REFPT_, analyticalsurface=ASSEMBLY_DIE-1_BSURF
+  *rigidbody, refnode=ASSEMBLY_HOLDER-1_HOLDER-1-REFPT_, analyticalsurface=ASSEMBLY_HOLDER-1_DSURF
+  *rigidbody, refnode=ASSEMBLY_PUNCH-1_PUNCH-1-REFPT_, analyticalsurface=ASSEMBLY_PUNCH-1_FSURF
+  *contactpair, interaction=ROUGH1, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH2, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH3, type=SURFACETOSURFACE
+  *surface, type=SEGMENTS, name=ASSEMBLY_DIE-1_BSURF
+  *surface, type=SEGMENTS, name=ASSEMBLY_HOLDER-1_DSURF
+  *surface, type=SEGMENTS, name=ASSEMBLY_PUNCH-1_FSURF
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-4
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-5
+  *surface, type=SEGMENTS, name=ASSEMBLY_DIE-1_BSURF
+  *surface, type=SEGMENTS, name=ASSEMBLY_HOLDER-1_DSURF
+  *surface, type=SEGMENTS, name=ASSEMBLY_PUNCH-1_FSURF
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-4
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-5
+  *contactpair, interaction=ROUGH1, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH2, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH3, type=SURFACETOSURFACE
+  *surfaceinteraction, name=ROUGH1
+  *surfacebehavior, pressure-overclosure=HARD
+  *surfaceinteraction, name=ROUGH2
+  *surfacebehavior, pressure-overclosure=HARD
+  *surfaceinteraction, name=ROUGH3
+  *surfacebehavior, pressure-overclosure=HARD
+  *contactpair, interaction=ROUGH1, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH2, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH3, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH1, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH2, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH3, type=SURFACETOSURFACE
+  *rigidbody, refnode=ASSEMBLY_DIE-1_DIE-1-REFPT_, analyticalsurface=ASSEMBLY_DIE-1_BSURF
+  *rigidbody, refnode=ASSEMBLY_HOLDER-1_HOLDER-1-REFPT_, analyticalsurface=ASSEMBLY_HOLDER-1_DSURF
+  *rigidbody, refnode=ASSEMBLY_PUNCH-1_PUNCH-1-REFPT_, analyticalsurface=ASSEMBLY_PUNCH-1_FSURF
+  *surfaceinteraction, name=ROUGH1
+  *friction, sliptolerance=0.005
+  *surfacebehavior, pressure-overclosure=HARD
+  *surfaceinteraction, name=ROUGH2
+  *friction, sliptolerance=0.005
+  *surfacebehavior, pressure-overclosure=HARD
+  *surfaceinteraction, name=ROUGH3
+  *friction, sliptolerance=0.005
+  *surfacebehavior, pressure-overclosure=HARD
+  *surfaceinteraction, name=ROUGH1
+  *surfaceinteraction, name=ROUGH2
+  *surfaceinteraction, name=ROUGH3
+  *rigidbody, refnode=ASSEMBLY_DIE-1_DIE-1-REFPT_, analyticalsurface=ASSEMBLY_DIE-1_BSURF
+  *rigidbody, refnode=ASSEMBLY_HOLDER-1_HOLDER-1-REFPT_, analyticalsurface=ASSEMBLY_HOLDER-1_DSURF
+  *rigidbody, refnode=ASSEMBLY_PUNCH-1_PUNCH-1-REFPT_, analyticalsurface=ASSEMBLY_PUNCH-1_FSURF
+  *rigidbody, refnode=ASSEMBLY_DIE-1_DIE-1-REFPT_, analyticalsurface=ASSEMBLY_DIE-1_BSURF
+  *rigidbody, refnode=ASSEMBLY_HOLDER-1_HOLDER-1-REFPT_, analyticalsurface=ASSEMBLY_HOLDER-1_DSURF
+  *rigidbody, refnode=ASSEMBLY_PUNCH-1_PUNCH-1-REFPT_, analyticalsurface=ASSEMBLY_PUNCH-1_FSURF
+  *boundary
+  *boundary
+  *boundary
+  *boundary
+  *boundary
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary
+  *boundary, fixed
+  *boundary, fixed
+  *boundary
+  *boundary
+  *boundary
+  *boundary
+  *boundary
+  *contactpair, interaction=ROUGH1, type=SURFACETOSURFACE
+
+ ***WARNING: PATH BASED TRACKING IS DEFINED IN CONTACT PAIR 
+             (ASSEMBLY_S_SURF-4,ASSEMBLY_DIE-1_BSURF). PATH BASED TRACKING 
+             CANNOT BE USED WITH ANALYTICAL RIGID MAIN SURFACES, THE STATE 
+             BASED TRACKING ALGORITHM WILL BE USED INSTEAD.
+  *contactpair, interaction=ROUGH2, type=SURFACETOSURFACE
+
+ ***WARNING: PATH BASED TRACKING IS DEFINED IN CONTACT PAIR 
+             (ASSEMBLY_S_SURF-5,ASSEMBLY_HOLDER-1_DSURF). PATH BASED TRACKING 
+             CANNOT BE USED WITH ANALYTICAL RIGID MAIN SURFACES, THE STATE 
+             BASED TRACKING ALGORITHM WILL BE USED INSTEAD.
+  *contactpair, interaction=ROUGH3, type=SURFACETOSURFACE
+
+ ***WARNING: PATH BASED TRACKING IS DEFINED IN CONTACT PAIR 
+             (ASSEMBLY_S_SURF-5,ASSEMBLY_PUNCH-1_FSURF). PATH BASED TRACKING 
+             CANNOT BE USED WITH ANALYTICAL RIGID MAIN SURFACES, THE STATE 
+             BASED TRACKING ALGORITHM WILL BE USED INSTEAD.
+  *surfaceinteraction, name=ROUGH1
+  *surfaceinteraction, name=ROUGH2
+  *surfaceinteraction, name=ROUGH3
+  *contactpair, interaction=ROUGH1, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH2, type=SURFACETOSURFACE
+  *contactpair, interaction=ROUGH3, type=SURFACETOSURFACE
+  *rigidbody, refnode=ASSEMBLY_DIE-1_DIE-1-REFPT_, analyticalsurface=ASSEMBLY_DIE-1_BSURF
+  *rigidbody, refnode=ASSEMBLY_HOLDER-1_HOLDER-1-REFPT_, analyticalsurface=ASSEMBLY_HOLDER-1_DSURF
+  *rigidbody, refnode=ASSEMBLY_PUNCH-1_PUNCH-1-REFPT_, analyticalsurface=ASSEMBLY_PUNCH-1_FSURF
+  *surface, type=SEGMENTS, name=ASSEMBLY_DIE-1_BSURF
+  *surface, type=SEGMENTS, name=ASSEMBLY_HOLDER-1_DSURF
+  *surface, type=SEGMENTS, name=ASSEMBLY_PUNCH-1_FSURF
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-4
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-5
+  *output, field, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *Step, name=Establish-Contact, nlgeom=YES, unsymm=YES
+  *output, field, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *Step, name=Clamping, nlgeom=YES, unsymm=YES
+  *output, field, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *Step, name=Deep-Drawing, nlgeom=YES, inc=500
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *Step, name=Remove-Contact, nlgeom=YES
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *Step, name=Springback, nlgeom=YES, unsymm=YES
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *Step, name=Establish-Contact, nlgeom=YES, unsymm=YES
+  *Step, name=Clamping, nlgeom=YES, unsymm=YES
+  *Step, name=Deep-Drawing, nlgeom=YES, inc=500
+  *Step, name=Remove-Contact, nlgeom=YES
+  *Step, name=Springback, nlgeom=YES, unsymm=YES
+  *Step, name=Establish-Contact, nlgeom=YES, unsymm=YES
+  *static
+  *boundary
+  *output, field, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *endstep
+  *Step, name=Clamping, nlgeom=YES, unsymm=YES
+  *static
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *output, field, variable=PRESELECT
+  *output, history, variable=PRESELECT
+  *endstep
+  *Step, name=Deep-Drawing, nlgeom=YES, inc=500
+  *static
+  *boundary
+  *output, field, variable=PRESELECT
+  *output, history
+  *nodeoutput, nset=ASSEMBLY_SET-3
+  *output, history, variable=PRESELECT
+  *endstep
+  *Step, name=Remove-Contact, nlgeom=YES
+  *static
+  *boundary, fixed
+  *boundary, fixed
+  *modelchange, type=CONTACTPAIR, remove
+  *modelchange, type=CONTACTPAIR, remove
+  *modelchange, type=CONTACTPAIR, remove
+  *output, field, variable=PRESELECT
+  *output, history
+  *nodeoutput, nset=ASSEMBLY_SET-3
+  *output, history, variable=PRESELECT
+  *endstep
+  *Step, name=Springback, nlgeom=YES, unsymm=YES
+  *static
+  *output, field, variable=PRESELECT
+  *output, history
+  *nodeoutput, nset=ASSEMBLY_SET-3
+  *output, history, variable=PRESELECT
+  *endstep
+  *boundary
+  *boundary
+  *boundary
+  *boundary
+  *Step, name=Establish-Contact, nlgeom=YES, unsymm=YES
+  *static
+  *boundary
+  *endstep
+  *Step, name=Clamping, nlgeom=YES, unsymm=YES
+  *static
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *cload
+  *endstep
+  *Step, name=Deep-Drawing, nlgeom=YES, inc=500
+  *static
+  *boundary
+  *endstep
+  *Step, name=Remove-Contact, nlgeom=YES
+  *static
+  *boundary, fixed
+  *boundary, fixed
+  *cload, op=NEW
+  *endstep
+  *Step, name=Springback, nlgeom=YES, unsymm=YES
+  *static
+  *endstep
+
+
+
+                            P R O B L E M   S I Z E
+
+
+          NUMBER OF ELEMENTS IS                                  8003
+          NUMBER OF ELEMENTS DEFINED BY THE USER AND *TIE        3200
+          NUMBER OF INTERNAL ELEMENTS GENERATED FOR CONTACT      4800
+          NUMBER OF NODES IS                                    13608
+          NUMBER OF NODES DEFINED BY THE USER                    4008
+          NUMBER OF INTERNAL NODES GENERATED BY THE PROGRAM      9600
+          TOTAL NUMBER OF VARIABLES IN THE MODEL                17619
+          (DEGREES OF FREEDOM PLUS MAX NO. OF ANY LAGRANGE MULTIPLIER
+           VARIABLES. INCLUDE *PRINT,SOLVE=YES TO GET THE ACTUAL NUMBER.)
+
+
+
+                              END OF USER INPUT PROCESSING
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =     0.50    
+       SYSTEM TIME (SEC)    =     0.10    
+       TOTAL CPU TIME (SEC) =     0.60    
+       WALLCLOCK TIME (SEC) =            0
+1
+
+   Abaqus 2024                                  Date 22-Dec-2026   Time 19:40:27
+   For use by WhiteDeath under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    1  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       1     S T A T I C   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                 1.00    
+          AND A TOTAL TIME PERIOD OF                            1.00    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-05
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                 1.00    
+
+     LINEAR EQUATION SOLVER TYPE         DIRECT SPARSE
+
+          LARGE DISPLACEMENT THEORY WILL BE USED
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          1.60E+07               26                 39
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+1
+
+   Abaqus 2024                                  Date 22-Dec-2026   Time 19:42:17
+   For use by WhiteDeath under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    2  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       2     S T A T I C   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                 1.00    
+          AND A TOTAL TIME PERIOD OF                            1.00    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-05
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                 1.00    
+
+     LINEAR EQUATION SOLVER TYPE         DIRECT SPARSE
+
+          LARGE DISPLACEMENT THEORY WILL BE USED
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          1.63E+07               26                 39
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+1
+
+   Abaqus 2024                                  Date 22-Dec-2026   Time 19:43:16
+   For use by WhiteDeath under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    3  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       3     S T A T I C   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                1.000E-02
+          AND A TOTAL TIME PERIOD OF                            1.00    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-06
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                 1.00    
+
+     LINEAR EQUATION SOLVER TYPE         DIRECT SPARSE
+
+          LARGE DISPLACEMENT THEORY WILL BE USED
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          8.57E+06               26                 38
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+1
+
+   Abaqus 2024                                  Date 22-Dec-2026   Time 21:01:40
+   For use by WhiteDeath under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    4  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       4     S T A T I C   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                 1.00    
+          AND A TOTAL TIME PERIOD OF                            1.00    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                 1.00    
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                 1.00    
+
+     LINEAR EQUATION SOLVER TYPE         DIRECT SPARSE
+
+          LARGE DISPLACEMENT THEORY WILL BE USED
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          7.69E+06               26                 40
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+1
+
+   Abaqus 2024                                  Date 22-Dec-2026   Time 21:01:42
+   For use by WhiteDeath under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    5  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       5     S T A T I C   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                0.100    
+          AND A TOTAL TIME PERIOD OF                            1.00    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-06
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                 1.00    
+
+     LINEAR EQUATION SOLVER TYPE         DIRECT SPARSE
+
+          LARGE DISPLACEMENT THEORY WILL BE USED
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          7.69E+06               24                 40
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+
+
+          THE ANALYSIS HAS BEEN COMPLETED
+
+
+
+                              ANALYSIS COMPLETE
+                              WITH      3 WARNING MESSAGES ON THE DAT FILE
+                              AND     409 WARNING MESSAGES ON THE MSG FILE
+                                      171 WARNINGS ARE FOR NEGATIVE EIGENVALUES
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =     9.60E+02
+       SYSTEM TIME (SEC)    =      38.    
+       TOTAL CPU TIME (SEC) =     9.98E+02
+       WALLCLOCK TIME (SEC) =         4879

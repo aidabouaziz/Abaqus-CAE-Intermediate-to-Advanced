@@ -1,0 +1,211 @@
+exec("""
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+folder = r'C:/temp/Deep_Drawing'
+
+odb = session.odbs[
+    'C:/temp/Deep_Drawing/Deep-Drawing-CAX4R.odb'
+]
+
+inst = odb.rootAssembly.instances['BLANK-1']
+
+fDD = odb.steps['Deep-Drawing'].frames[-1]
+fSB = odb.steps['Springback'].frames[-1]
+
+def getData(v):
+    try:
+        return np.array(v.dataDouble)
+    except:
+        return np.array(v.data)
+
+uDD = {}
+uSB = {}
+
+for v in fDD.fieldOutputs['U'].getSubset(region=inst).values:
+    uDD[v.nodeLabel] = getData(v)
+
+for v in fSB.fieldOutputs['U'].getSubset(region=inst).values:
+    uSB[v.nodeLabel] = getData(v)
+
+# Initial thickness
+
+ymax = max([n.coordinates[1] for n in inst.nodes])
+ymin = min([n.coordinates[1] for n in inst.nodes])
+
+t0 = ymax-ymin
+tol = 1e-8
+
+top = [
+    n for n in inst.nodes
+    if abs(n.coordinates[1]-ymax)<tol
+]
+
+bottom = [
+    n for n in inst.nodes
+    if abs(n.coordinates[1]-ymin)<tol
+]
+
+top.sort(key=lambda n:n.coordinates[0])
+bottom.sort(key=lambda n:n.coordinates[0])
+
+rows = []
+unmatched = 0
+
+for nt in top:
+
+    r0 = nt.coordinates[0]
+
+    nb = min(
+        bottom,
+        key=lambda n:abs(n.coordinates[0]-r0)
+    )
+
+    if abs(nb.coordinates[0]-r0)>tol:
+        unmatched += 1
+        continue
+
+    xt = np.array(nt.coordinates[:2])
+    xb = np.array(nb.coordinates[:2])
+
+    xtDD = xt + uDD[nt.label][:2]
+    xbDD = xb + uDD[nb.label][:2]
+
+    xtSB = xt + uSB[nt.label][:2]
+    xbSB = xb + uSB[nb.label][:2]
+
+    tDD = np.linalg.norm(xtDD-xbDD)
+    tSB = np.linalg.norm(xtSB-xbSB)
+
+    thinDD = 100.0*(t0-tDD)/t0
+    thinSB = 100.0*(t0-tSB)/t0
+
+    rows.append([
+        r0*1000.0,
+        tDD*1000.0,
+        tSB*1000.0,
+        thinDD,
+        thinSB
+    ])
+
+if len(rows)==0:
+    raise ValueError('No matching surface nodes')
+
+a = np.array(rows)
+
+# Export CSV
+
+np.savetxt(
+    folder+'/Thickness_Results.csv',
+    a,
+    delimiter=',',
+    header='R0_mm,tDD_mm,tSB_mm,ThinningDD_pct,ThinningSB_pct',
+    comments=''
+)
+
+plt.rcParams.update({
+    'font.family':'serif',
+    'font.size':12,
+    'axes.linewidth':1.1,
+    'figure.facecolor':'white'
+})
+
+# Figure 1: Thickness distribution
+
+plt.figure(figsize=(8,5))
+
+plt.plot(
+    a[:,0],a[:,1],
+    'k-',linewidth=2,
+    label='End of deep drawing'
+)
+
+plt.plot(
+    a[:,0],a[:,2],
+    'r--',linewidth=1.8,
+    label='After springback'
+)
+
+plt.axhline(
+    t0*1000.0,
+    color='gray',
+    linestyle=':',
+    label='Initial thickness'
+)
+
+plt.xlabel('Initial radial coordinate (mm)')
+plt.ylabel('Thickness (mm)')
+plt.legend()
+plt.grid(alpha=0.2)
+plt.tight_layout()
+
+plt.savefig(
+    folder+'/04_Thickness_Distribution.png',
+    dpi=300
+)
+
+plt.savefig(folder+'/04_Thickness_Distribution.pdf')
+plt.close()
+
+# Figure 2: Thinning distribution
+
+plt.figure(figsize=(8,5))
+
+plt.plot(
+    a[:,0],a[:,3],
+    'k-',linewidth=2,
+    label='End of deep drawing'
+)
+
+plt.plot(
+    a[:,0],a[:,4],
+    'r--',linewidth=1.8,
+    label='After springback'
+)
+
+plt.axhline(0,color='gray',linewidth=0.8)
+
+plt.xlabel('Initial radial coordinate (mm)')
+plt.ylabel('Thinning (%)')
+plt.legend()
+plt.grid(alpha=0.2)
+plt.tight_layout()
+
+plt.savefig(
+    folder+'/05_Thinning_Distribution.png',
+    dpi=300
+)
+
+plt.savefig(folder+'/05_Thinning_Distribution.pdf')
+plt.close('all')
+
+# Numerical results
+
+iDD = np.argmax(a[:,3])
+iSB = np.argmax(a[:,4])
+
+print('====================================')
+print('THICKNESS AND THINNING RESULTS')
+print('====================================')
+print('Initial thickness (mm):',t0*1000.0)
+print('Number of node pairs:',len(rows))
+print('Unmatched nodes:',unmatched)
+
+print('--- Deep Drawing ---')
+print('Minimum thickness (mm):',np.min(a[:,1]))
+print('Maximum thickness (mm):',np.max(a[:,1]))
+print('Maximum thinning (%):',a[iDD,3])
+print('Location R0 (mm):',a[iDD,0])
+
+print('--- Springback ---')
+print('Minimum thickness (mm):',np.min(a[:,2]))
+print('Maximum thickness (mm):',np.max(a[:,2]))
+print('Maximum thinning (%):',a[iSB,4])
+print('Location R0 (mm):',a[iSB,0])
+
+print('====================================')
+print('CSV and figures saved successfully')
+print('====================================')
+""")

@@ -1,0 +1,65 @@
+exec("""
+import numpy as np
+
+odb = session.odbs[
+    'C:/temp/Deep_Drawing/Deep-Drawing-CAX4R.odb'
+]
+
+inst = odb.rootAssembly.instances['BLANK-1']
+
+fDD = odb.steps['Deep-Drawing'].frames[-1]
+fSB = odb.steps['Springback'].frames[-1]
+
+uDD = fDD.fieldOutputs['U'].getSubset(region=inst)
+uSB = fSB.fieldOutputs['U'].getSubset(region=inst)
+
+def getData(v):
+    try:
+        return np.array(v.dataDouble)
+    except:
+        return np.array(v.data)
+
+dDD = {}
+dSB = {}
+
+for v in uDD.values:
+    dDD[v.nodeLabel] = getData(v)
+
+for v in uSB.values:
+    dSB[v.nodeLabel] = getData(v)
+
+rows = []
+
+for node in inst.nodes:
+    n = node.label
+    du = dSB[n] - dDD[n]
+
+    rows.append([
+        n,
+        node.coordinates[0],
+        node.coordinates[1],
+        du[0]*1000.0,
+        du[1]*1000.0,
+        np.linalg.norm(du)*1000.0
+    ])
+
+a = np.array(rows)
+
+print('====================================')
+print('SPRINGBACK RESULTS')
+print('====================================')
+print('Max radial recovery (mm):', np.max(np.abs(a[:,3])))
+print('Max axial recovery (mm):', np.max(np.abs(a[:,4])))
+print('Max total recovery (mm):', np.max(a[:,5]))
+print('Mean recovery (mm):', np.mean(a[:,5]))
+
+np.savetxt(
+    'C:/temp/Deep_Drawing/Springback_Results.csv',
+    a,
+    delimiter=',',
+    header='Node,R0,Z0,DeltaUr_mm,DeltaUz_mm,DeltaU_mm',
+    comments=''
+)
+
+print('CSV saved successfully')
+""")
